@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 86">
+  <defs>
+    <path id="arch" d="M6 72C19 57 21 38 29 20C34 8 41 4 49 5C61 5 67 15 73 34C79 54 83 63 90 72C94 79 86 81 80 76C65 66 59 44 48 44C36 44 30 64 15 75C8 81 2 79 6 72Z"/>
+    <linearGradient id="rainbow" x1=".8" y1="0" x2=".25" y2="1"><stop stop-color="#dc795e"/><stop offset=".18" stop-color="#e7ae54"/><stop offset=".38" stop-color="#84b38c"/><stop offset=".64" stop-color="#6589bb"/><stop offset="1" stop-color="#64afbf"/></linearGradient>
+  </defs>
+  <use href="#arch" fill="#eee5c7" stroke="#393825" stroke-linejoin="round" stroke-width="8"/>
+  <use href="#arch" fill="url(#rainbow)" stroke="#eee5c7" stroke-width="4"/>
+  <path d="M33 20q6-13 16-12" fill="none" stroke="#fff6d7" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
