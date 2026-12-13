@@ -114,17 +114,20 @@ h1 { font:700 clamp(30px, 15px + 5vw, 62px)/1.02 Georgia,"Times New Roman",serif
 .school span { padding-inline:2px; }
 .profile-actions, .section-nav {
   grid-column:1 / -1;
+  min-width:0;
   display:flex;
   flex-wrap:wrap;
   align-items:center;
 }
 .profile-actions { gap:clamp(8px, 1.5vw, 12px); margin-top:clamp(12px, 2.5vw, 20px); }
-.profile-actions a, .section-nav a, footer nav a, .note a {
+.profile-actions a, .section-nav a, footer nav a {
   display:inline-flex;
   align-items:center;
   min-height:var(--target);
 }
 .profile-actions a {
+  min-width:0;
+  overflow-wrap:anywhere;
   gap:clamp(6px, 1vw, 8px);
   padding:0 clamp(9px, 2vw, 15px);
   font-size:14px;
@@ -134,19 +137,19 @@ h1 { font:700 clamp(30px, 15px + 5vw, 62px)/1.02 Georgia,"Times New Roman",serif
   justify-content:center;
 }
 .profile-actions svg { flex:none; }
-.resume-actions { display:flex; max-width:100%; }
+.resume-actions { display:flex; min-width:0; max-width:100%; }
 .resume-actions a { color:#fffaf0; background:var(--accent); }
 .resume-actions .resume { border-radius:6px 0 0 6px; }
 .resume-actions .download {
   padding:0;
-  min-width:var(--target);
+  flex:0 0 var(--target);
   border-left:1px solid #fffaf065;
   border-radius:0 6px 6px 0;
 }
 .resume-actions a:is(:hover,:focus-visible) { background:var(--accent-hover); }
 .profile-actions .email { color:var(--accent); border:1px solid var(--accent); }
 .email:is(:hover,:focus-visible) { background:#e7eadd; }
-.section-nav { gap:0 clamp(12px,4vw,18px); margin-top:clamp(1px, 1vw - 2px, 5px); font-size:14px; font-weight:600; }
+.section-nav { gap:0 clamp(14px,4vw,22px); margin-top:clamp(4px,1vw,8px); font-size:14px; font-weight:600; }
 .section-nav a:hover { color:var(--accent); }
 .paper > .profile + section { margin-top:clamp(10px, 3vw, 24px); }
 h2[id] { scroll-margin-top:20px; }
@@ -181,12 +184,29 @@ footer nav { display:flex; flex-wrap:wrap; gap:0 18px; font-size:14px; }
 .eye { top:50px;right:-111px;--angle:13deg; }
 .star { top:34%;left:-85px;width:64px;--angle:-12deg; }
 .camera { top:52%;right:-87px;width:73px;--angle:12deg; }
-.note { position:absolute; right:-174px;top:228px;width:192px;padding:23px 14px 12px;background:var(--note);transform:rotate(4deg);box-shadow:2px 5px 5px #152d2375;z-index:2;color:#423c2c; }
+.note {
+  position:absolute;
+  left:calc(100% - 20px);
+  top:228px;
+  /* Grow into the available desk margin without moving over the paper. */
+  width:clamp(194px, 50vw - 356px, 224px);
+  padding:23px 14px 16px;
+  background:var(--note);
+  transform:rotate(3deg);
+  box-shadow:2px 5px 5px #152d2375;
+  z-index:2;
+  color:#423c2c;
+}
 .note-title { font:bold 23px/1.25 var(--hand); margin:0; }
 .note p { font-size:14px; margin:8px 0 0; }
 .note .address {
+  display:block;
+  width:fit-content;
   max-width:100%;
-  font-size:13px;
+  min-height:var(--target);
+  padding-block:12px;
+  font-size:clamp(13px, 2vw - 9px, 14px);
+  line-height:1.5;
   overflow-wrap:anywhere;
   user-select:all;
 }
@@ -250,7 +270,7 @@ footer nav { display:flex; flex-wrap:wrap; gap:0 18px; font-size:14px; }
   .pin img { filter:drop-shadow(1px 2px 1px #3e463859); }
   .note {
     position:relative;
-    right:auto;
+    left:auto;
     top:auto;
     transform:rotate(-2deg);
     width:min(330px,90%);
@@ -258,7 +278,7 @@ footer nav { display:flex; flex-wrap:wrap; gap:0 18px; font-size:14px; }
     padding:20px 21px 12px;
   }
   .desk-controls .reset { display:none; }
-  .note .address { display:flex; width:fit-content; font-size:14px; }
+  .note .address { font-size:14px; }
   .paper > .pin-tray + section { margin-top:24px; }
 }
 @media (width < 800px) {
@@ -356,7 +376,7 @@ footer nav a { gap:7px; white-space:nowrap; }
   box-shadow:inset 0 0 0 3px #ffe389;
 }
 .desk-controls button:focus-visible { outline-offset:2px; }
-.note, .address, .pin img, .portrait img { max-width:100%; }
+.note, .pin img, .portrait img { max-width:100%; }
 @media (forced-colors:active) {
   .profile-actions a, .copy-email, .desk-controls button { border:1px solid ButtonText; }
   :is(a, button, [tabindex]):focus-visible { outline:3px solid Highlight; }
@@ -403,6 +423,6 @@ footer nav a { gap:7px; white-space:nowrap; }
   .project-description, .history dd, .history dd + dd, .stack, .credentials, .note p, .note .address,
   footer nav { line-height:1.25; color:inherit; font-size:10pt; margin:1.5pt 0; }
   .credentials { gap:1pt; }
-  .note .address, footer nav a { min-height:0; }
+  .note .address, footer nav a { min-height:0; padding:0; }
   a { color:inherit; text-decoration:none; }
 }
